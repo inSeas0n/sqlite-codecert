@@ -1,0 +1,12 @@
+diff --git a/src/printf.c b/src/printf.c
+--- a/src/printf.c
++++ b/src/printf.c
+@@ -988,7 +988,7 @@
+       case etESCAPE_q:          /* %q: Escape ' characters */
+       case etESCAPE_Q:          /* %Q: Escape ' and enclose in '...' */
+       case etESCAPE_w: {        /* %w: Escape " characters */
+-        i64 i, j, k, n;
++        int i, j, k, n;
+         int needQuote = 0;
+         char ch;
+         char *escarg;

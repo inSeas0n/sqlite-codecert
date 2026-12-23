@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "upstream_repo": "https://github.com/sqlite/sqlite",
+  "tag": "post-version-3.55.0",
+  "base_release_tag": "version-3.55.0",
+  "commit": "b44d57ea37f05198c04fd7edf3cabaebe6cb91b4",
+  "commit_date": "2026-12-22T16:59:28Z",
+  "license": "blessing (Public Domain)",
+  "file_count": 15,
+  "files": {
+    "ext/fts5/fts5Int.h": {
+      "sha256_lf": "9ac3267b251ede993f46388056e54192203a0e2069531e9c6ab401605c8867bc",
+      "bytes_lf": 32180
+    },
+    "ext/fts5/fts5_buffer.c": {
+      "sha256_lf": "dd5ccd610a5f50fd1232c0e6750e8d12cef942b16927b757a5cbe8acee785b81",
+      "bytes_lf": 11201
+    },
+    "ext/fts5/fts5_config.c": {
+      "sha256_lf": "2e9a28ae7cae295e180e1952d8d83f0928beeb18f0c2b544da349456488e5d08",
+      "bytes_lf": 32506
+    },
+    "ext/fts5/fts5_expr.c": {
+      "sha256_lf": "e73efb77ceedeecb251067e643e78bafd974f9f7e3045e2887e0061d1030cf26",
+      "bytes_lf": 95238
+    },
+    "ext/fts5/fts5_index.c": {
+      "sha256_lf": "89cb2189a090827dbde972e8b3a61f1cb314f84a7b17199239f396f9c495a0f9",
+      "bytes_lf": 314861
+    },
+    "ext/fts5/fts5_main.c": {
+      "sha256_lf": "7747fe90398bf6c472e45df6d20eacd50cb6826540a37dc1cc2c12ba07c28639",
+      "bytes_lf": 125647
+    },
+    "ext/misc/sha1.c": {
+      "sha256_lf": "1933199e7f6150be53c0d65d6a75445645b2a2975da70b5945e8f62aa3a0db76",
+      "bytes_lf": 14265
+    },
+    "ext/misc/zipfile.c": {
+      "sha256_lf": "0d68c5d87e0db57c31d60ea2046fcfff1792bc3969c2bf69106df1a9c57b4747",
+      "bytes_lf": 70503
+    },
+    "ext/rtree/rtree.c": {
+      "sha256_lf": "e02f9ea3824b46325341e919d67f7184eb4ae174aa0b4bbd4de31c4f49d22254",
+      "bytes_lf": 146256
+    },
+    "ext/session/sqlite3session.c": {
+      "sha256_lf": "b69314e8d61fc64a2ab7dd1c0836ce05f3e5505236a74f57fc20e7416261a29d",
+      "bytes_lf": 247944
+    },
+    "src/expr.c": {
+      "sha256_lf": "3be8ddbc997171900fe6644739cdedad45e82c7f7576e38a5b9b5715a6c149af",
+      "bytes_lf": 292070
+    },
+    "src/func.c": {
+      "sha256_lf": "2f030be56d4a7df3857c60a1465e6c170b4a00dcc1c462fe991bf7d22d8321a4",
+      "bytes_lf": 116879
+    },
+    "src/main.c": {
+      "sha256_lf": "169c93b0b86c1bdd3d6044d6a0edad5c0858dac93af597e82a57447c1a7463b3",
+      "bytes_lf": 176960
+    },
+    "src/printf.c": {
+      "sha256_lf": "9df669bdde4cef82458bcc9dc866c3fe4c776986eabde4d7df090e4b5f5dbeee",
+      "bytes_lf": 55825
+    },
+    "src/sqliteInt.h": {
+      "sha256_lf": "cf5fed8e320e3483801a75960e0ce7a987a0b725f9e5b009abf5d766ba8a05ef",
+      "bytes_lf": 267459
+    }
+  }
+}

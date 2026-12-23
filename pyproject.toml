@@ -1,0 +1,22 @@
+[project]
+name = "sqlite-codecert"
+version = "1.0.0"
+description = "Pure-Init Lean 4.37.0 real-code formal verification of sqlite/sqlite (b44d57ea37f0) with WSL2 clang 18.1.3 ASan+UBSan C11 parity, ConstellationCore v1.3.0 Pillar 8 MemLayout, and isolated CVE reintroduction."
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "Jordan D. Endres", email = "jdendres93@gmail.com" },
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

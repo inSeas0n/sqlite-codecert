@@ -1,0 +1,199 @@
+{
+  "schema_version": "sqlite-cve-reintro-receipt-v1",
+  "repo_root": ".",
+  "target": "sqlite/sqlite post-version-3.55.0",
+  "upstream_commit": "b44d57ea37f05198c04fd7edf3cabaebe6cb91b4",
+  "total_cases": 12,
+  "passed_cases": 12,
+  "silent_pass_mirages": 0,
+  "compile_errors": 0,
+  "live_repo_unchanged": true,
+  "verdict": "PASS_ALL_BUGS_CAUGHT",
+  "cases": [
+    {
+      "case_id": "H01",
+      "advisory_id": "CVE-2025-29088",
+      "target_files": [
+        "src/main.c"
+      ],
+      "patch": "patches/H01.diff",
+      "patch_sha256": "2a6d270e43a028bec8e95ec20a87ea29d3e12cb8ea0d96166e47b35c22e9de9c",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 250,
+      "matched_tokens": [
+        "WITNESS_H01_LOOKASIDE_OVERFLOW"
+      ]
+    },
+    {
+      "case_id": "H02",
+      "advisory_id": "CVE-2025-3277",
+      "target_files": [
+        "src/func.c"
+      ],
+      "patch": "patches/H02.diff",
+      "patch_sha256": "883bd251e1eef0b6a56b5d72ce7b4adfd0980a4c7630ad1267bc58c585e6c215",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 250,
+      "matched_tokens": [
+        "WITNESS_H02_CONCAT_WS_I32_OVERFLOW"
+      ]
+    },
+    {
+      "case_id": "H03",
+      "advisory_id": "CVE-2025-6965",
+      "target_files": [
+        "src/expr.c",
+        "src/sqliteInt.h"
+      ],
+      "patch": "patches/H03.diff",
+      "patch_sha256": "0ff9b724944a04085fc78df64df7eccc45ff87b2fd10d9830112a1de7e04e707",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H03_AGG_TERM_LIMIT_BYPASS"
+      ]
+    },
+    {
+      "case_id": "H04",
+      "advisory_id": "CVE-2022-35737",
+      "target_files": [
+        "src/printf.c"
+      ],
+      "patch": "patches/H04.diff",
+      "patch_sha256": "d6543537b407e631156c924d11d249acea628173a862d89cf11bb31dc71e3a4b",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 250,
+      "matched_tokens": [
+        "WITNESS_H04_PRINTF_I32_OVERFLOW"
+      ]
+    },
+    {
+      "case_id": "H05",
+      "advisory_id": "CVE-2026-152923",
+      "target_files": [
+        "ext/fts5/fts5_main.c"
+      ],
+      "patch": "patches/H05.diff",
+      "patch_sha256": "75e6eaed899b23ccb5c048af7e84ecc534e4a2858d2135e22ccbda166692866b",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H05_FTS5_EOF_CURSOR_UAF"
+      ]
+    },
+    {
+      "case_id": "H06",
+      "advisory_id": "CVE-2026-154739",
+      "target_files": [
+        "ext/fts5/fts5Int.h",
+        "ext/fts5/fts5_config.c",
+        "ext/fts5/fts5_expr.c",
+        "ext/fts5/fts5_index.c"
+      ],
+      "patch": "patches/H06.diff",
+      "patch_sha256": "d4672e37f1a1de4d2b0b0fbdd8c39aaba7b8a4b0b30bdf72ee944dd2d4b3a7c4",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 250,
+      "matched_tokens": [
+        "WITNESS_H06_FTS5_PGSZ_NEAR_OVERFLOW"
+      ]
+    },
+    {
+      "case_id": "H07",
+      "advisory_id": "CVE-2026-154740",
+      "target_files": [
+        "ext/fts5/fts5_buffer.c",
+        "ext/fts5/fts5_index.c"
+      ],
+      "patch": "patches/H07.diff",
+      "patch_sha256": "2bbadf7a36a001f0a59b511038d8220a2ac0895f55c174968406d3db578060cd",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H07_FTS5_PREFIX_MERGE_OVERFLOW"
+      ]
+    },
+    {
+      "case_id": "H08",
+      "advisory_id": "CVE-2026-119374",
+      "target_files": [
+        "ext/fts5/fts5_index.c"
+      ],
+      "patch": "patches/H08.diff",
+      "patch_sha256": "817c9eb3f7f6d61182dd9b0e6a46abb8d442710c59afa5f7e079abef14b5e7a6",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H08_FTS5_SECDELETE_OVERRUN"
+      ]
+    },
+    {
+      "case_id": "H09",
+      "advisory_id": "CVE-2026-119378",
+      "target_files": [
+        "ext/rtree/rtree.c"
+      ],
+      "patch": "patches/H09.diff",
+      "patch_sha256": "e8a524e2244837640eb8b87a4c51b39dd6a14af8d72619f4122d375af8aa660e",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H09_RTREE_NODEWRITE_UAF"
+      ]
+    },
+    {
+      "case_id": "H10",
+      "advisory_id": "CVE-2026-156328",
+      "target_files": [
+        "ext/rtree/rtree.c"
+      ],
+      "patch": "patches/H10.diff",
+      "patch_sha256": "2818572d85c21ed18148b6d003aa344d0b987fd889b0f51a374a659fe4ebba5b",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H10_RTREE_PARENT_STACK_OVERFLOW"
+      ]
+    },
+    {
+      "case_id": "H11",
+      "advisory_id": "CVE-2026-119379",
+      "target_files": [
+        "ext/session/sqlite3session.c"
+      ],
+      "patch": "patches/H11.diff",
+      "patch_sha256": "32c0ef0df77d60a6b667562cf158e3b0711a3ccfcf606742026bef1a3c150c88",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 250,
+      "matched_tokens": [
+        "WITNESS_H11_SESSION_UPDATEMASK_OVERRUN"
+      ]
+    },
+    {
+      "case_id": "H12",
+      "advisory_id": "CVE-2025-70873",
+      "target_files": [
+        "ext/misc/zipfile.c"
+      ],
+      "patch": "patches/H12.diff",
+      "patch_sha256": "21d0255c72886f721f3e29d26eecbdefe09ac9cb41f34a660362b1f84dc0af3b",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H12_ZIPFILE_UNINIT_HEAP_DISCLOSURE"
+      ]
+    }
+  ]
+}

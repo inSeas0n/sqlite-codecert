@@ -1,0 +1,132 @@
+{
+  "schema_version": "sqlite-c11-parity-receipt-v1",
+  "target": "sqlite/sqlite post-version-3.55.0",
+  "upstream_commit": "b44d57ea37f05198c04fd7edf3cabaebe6cb91b4",
+  "golden_vectors_sha256": "b6d3f3794ab0dcb48a55ad3d8df9d8e477d23995fed4eeca6e32842c1d782874",
+  "compiler": "clang-18 (18.1.3) -std=c11 -DNDEBUG -O1 -g -fsanitize=address,undefined -fno-sanitize=function -fno-omit-frame-pointer -Werror=implicit-function-declaration",
+  "sanitizers": [
+    "address",
+    "undefined"
+  ],
+  "harness_binaries": {
+    "c11_slot1_core": [
+      "H01",
+      "H02",
+      "H03",
+      "H04"
+    ],
+    "c11_slot2_fts5": [
+      "H05",
+      "H06",
+      "H07",
+      "H08"
+    ],
+    "c11_slot3_ext_layout": [
+      "H09",
+      "H10",
+      "H11",
+      "H12"
+    ]
+  },
+  "boundary_tiers": {
+    "pure_public_api": [
+      "H01",
+      "H02",
+      "H03",
+      "H04",
+      "H05",
+      "H06",
+      "H07",
+      "H08",
+      "H09",
+      "H10",
+      "H11",
+      "H12"
+    ],
+    "linked_sqlite_internal": [],
+    "sole_tu_include": []
+  },
+  "total_vectors": 152,
+  "matched_vectors": 152,
+  "agreement_rate": 1.0,
+  "pearson_r": 1.0,
+  "asan_ubsan_errors": 0,
+  "zero_day_embargo_triggered": false,
+  "verdict": "PASS_EXACT_PARITY",
+  "per_case": {
+    "H01": {
+      "total": 14,
+      "matched": 14,
+      "accept": 7,
+      "reject": 7
+    },
+    "H02": {
+      "total": 12,
+      "matched": 12,
+      "accept": 6,
+      "reject": 6
+    },
+    "H03": {
+      "total": 14,
+      "matched": 14,
+      "accept": 7,
+      "reject": 7
+    },
+    "H04": {
+      "total": 12,
+      "matched": 12,
+      "accept": 6,
+      "reject": 6
+    },
+    "H05": {
+      "total": 12,
+      "matched": 12,
+      "accept": 6,
+      "reject": 6
+    },
+    "H06": {
+      "total": 14,
+      "matched": 14,
+      "accept": 8,
+      "reject": 6
+    },
+    "H07": {
+      "total": 12,
+      "matched": 12,
+      "accept": 6,
+      "reject": 6
+    },
+    "H08": {
+      "total": 12,
+      "matched": 12,
+      "accept": 6,
+      "reject": 6
+    },
+    "H09": {
+      "total": 12,
+      "matched": 12,
+      "accept": 6,
+      "reject": 6
+    },
+    "H10": {
+      "total": 12,
+      "matched": 12,
+      "accept": 6,
+      "reject": 6
+    },
+    "H11": {
+      "total": 14,
+      "matched": 14,
+      "accept": 7,
+      "reject": 7
+    },
+    "H12": {
+      "total": 12,
+      "matched": 12,
+      "accept": 6,
+      "reject": 6
+    }
+  },
+  "mismatches": [],
+  "sanitizer_error_details": []
+}

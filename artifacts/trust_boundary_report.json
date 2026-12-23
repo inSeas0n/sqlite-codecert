@@ -1,0 +1,311 @@
+{
+  "schema_version": "anti-goodhart-dual-tcb-v1",
+  "anti_goodhart_vendor_excluded": true,
+  "tier1_cap_pct": 5.0,
+  "ok": true,
+  "four_strata_project_owned": {
+    "stratum1_tier1_security_spec_loc": 67,
+    "stratum2_tier2_models_loc": 444,
+    "stratum3_disjoint_proofs_loc": 1256,
+    "stratum4_safe_host_code_loc": 3880,
+    "project_owned_total_loc": 5647,
+    "tier1_pct_project_owned": 1.1865,
+    "partition_sum_exact": true
+  },
+  "five_strata_repo_sum": {
+    "stratum5_vendored_canon_loc": 2920,
+    "five_strata_total_loc": 8567,
+    "tier1_pct_five_strata": 0.7821
+  },
+  "security_scans": {
+    "lean_holes_found": {},
+    "c_dangerous_calls_found": {},
+    "python_forbidden_calls_found": {}
+  },
+  "files_by_stratum": {
+    "stratum1_tier1_security_spec": 1,
+    "stratum2_tier2_models": 4,
+    "stratum3_disjoint_proofs": 45,
+    "stratum4_safe_host_code": 12,
+    "stratum5_vendored_canon": 1
+  },
+  "strata": {
+    "stratum1_tier1_security_spec": [
+      {
+        "path": "lean/SQLiteCodeCert/Spec/SecuritySpec.lean",
+        "loc": 67
+      }
+    ],
+    "stratum2_tier2_models": [
+      {
+        "path": "lean/SQLiteCodeCert/Spec/Slot1Core.lean",
+        "loc": 137
+      },
+      {
+        "path": "lean/SQLiteCodeCert/Spec/Slot2Fts5.lean",
+        "loc": 123
+      },
+      {
+        "path": "lean/SQLiteCodeCert/Spec/Slot3ExtLayout.lean",
+        "loc": 117
+      },
+      {
+        "path": "lean/SQLiteCodeCert/Spec/VectorSchema.lean",
+        "loc": 67
+      }
+    ],
+    "stratum3_disjoint_proofs": [
+      {
+        "path": "lean/Challenge.lean",
+        "loc": 143
+      },
+      {
+        "path": "lean/EmitGoldenVectors.lean",
+        "loc": 27
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/All.lean",
+        "loc": 30
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H01/Disproof.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H01/NonVacuity.lean",
+        "loc": 12
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H01/Witness.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H02/Disproof.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H02/NonVacuity.lean",
+        "loc": 12
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H02/Witness.lean",
+        "loc": 13
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H03/Disproof.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H03/NonVacuity.lean",
+        "loc": 12
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H03/Witness.lean",
+        "loc": 5
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H04/Disproof.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H04/NonVacuity.lean",
+        "loc": 12
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H04/Witness.lean",
+        "loc": 9
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H05/Disproof.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H05/NonVacuity.lean",
+        "loc": 12
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H05/Witness.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H06/Disproof.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H06/NonVacuity.lean",
+        "loc": 12
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H06/Witness.lean",
+        "loc": 6
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H07/Disproof.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H07/NonVacuity.lean",
+        "loc": 12
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H07/Witness.lean",
+        "loc": 7
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H08/Disproof.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H08/NonVacuity.lean",
+        "loc": 12
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H08/Witness.lean",
+        "loc": 5
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H09/Disproof.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H09/NonVacuity.lean",
+        "loc": 12
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H09/Witness.lean",
+        "loc": 5
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H10/Disproof.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H10/NonVacuity.lean",
+        "loc": 12
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H10/Witness.lean",
+        "loc": 6
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H11/Disproof.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H11/NonVacuity.lean",
+        "loc": 12
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H11/Witness.lean",
+        "loc": 7
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H12/Disproof.lean",
+        "loc": 11
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H12/NonVacuity.lean",
+        "loc": 12
+      },
+      {
+        "path": "lean/SQLiteCodeCert/BugInjection/Historical/H12/Witness.lean",
+        "loc": 7
+      },
+      {
+        "path": "lean/SQLiteCodeCert/Proofs/Compositional.lean",
+        "loc": 63
+      },
+      {
+        "path": "lean/SQLiteCodeCert/Proofs/Slot1Core.lean",
+        "loc": 218
+      },
+      {
+        "path": "lean/SQLiteCodeCert/Proofs/Slot2Fts5.lean",
+        "loc": 139
+      },
+      {
+        "path": "lean/SQLiteCodeCert/Proofs/Slot3ExtLayout.lean",
+        "loc": 109
+      },
+      {
+        "path": "lean/SQLiteCodeCert.lean",
+        "loc": 11
+      },
+      {
+        "path": "lean/VerifyAxioms.lean",
+        "loc": 161
+      }
+    ],
+    "stratum4_safe_host_code": [
+      {
+        "path": "harness/c11_common.h",
+        "loc": 39
+      },
+      {
+        "path": "harness/c11_parity_runner.py",
+        "loc": 426
+      },
+      {
+        "path": "harness/c11_slot1_core.c",
+        "loc": 343
+      },
+      {
+        "path": "harness/c11_slot2_fts5.c",
+        "loc": 377
+      },
+      {
+        "path": "harness/c11_slot3_ext_layout.c",
+        "loc": 432
+      },
+      {
+        "path": "scripts/audit_live_sqlite.py",
+        "loc": 150
+      },
+      {
+        "path": "scripts/build_comparator.py",
+        "loc": 100
+      },
+      {
+        "path": "scripts/emit_exports.py",
+        "loc": 298
+      },
+      {
+        "path": "scripts/run_cve_reintro.py",
+        "loc": 205
+      },
+      {
+        "path": "scripts/trust_audit.py",
+        "loc": 415
+      },
+      {
+        "path": "scripts/verify_all.py",
+        "loc": 690
+      },
+      {
+        "path": "tests/test_sqlite_codecert.py",
+        "loc": 405
+      }
+    ],
+    "stratum5_vendored_canon": [
+      {
+        "path": "lean/Vendor/ConstellationCoreSingle.lean",
+        "loc": 2920
+      }
+    ]
+  },
+  "self_test": {
+    "ok": true,
+    "total_checks": 8,
+    "passed_checks": 8,
+    "checks": {
+      "anti_goodhart_vendor_excluded": true,
+      "reject_c_comment_string_literal_mask": true,
+      "reject_lean_sorry_after_quote_char_literal": true,
+      "reject_lean_hole_after_primed_ident": true,
+      "reject_lean_hole_after_string_literal": true,
+      "reject_python_eval_after_string_literal": true,
+      "reject_silent_pass_mirage": true,
+      "reject_corrupt_patch_apply": true
+    }
+  }
+}

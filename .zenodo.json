@@ -1,0 +1,51 @@
+{
+  "title": "SQLiteCodeCert: Pure-Init Lean 4.37.0 & C11 ASan/UBSan Real-Code Formal Verification Suite for sqlite/sqlite (post-version-3.55.0)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-22",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "description": "<p>Pure-<code>Init</code> Lean 4 (v4.37.0, 0 Mathlib, 0 <code>sorry</code>, 0 <code>native_decide</code>) real-code formal verification and non-vacuity <code>BugInjection/</code> disproof suite targeting <code>sqlite/sqlite</code> pinned read-only at commit <code>b44d57ea37f05198c04fd7edf3cabaebe6cb91b4</code> (<code>post-version-3.55.0</code>, 2026-12-22, Public Domain). Serving as the first downstream consumer of verbatim vendored <code>ConstellationCore v1.3.0</code> Pillar 8 (<code>MemLayout</code>) and <code>CertComb.checkAllZip</code> (alongside <code>ByteSec</code> and <code>Protocol</code>), <code>SQLiteCodeCert</code> formalizes twelve already-patched core C11 advisories (<code>H01</code>–<code>H12</code>) across Core SQL &amp; Lookaside Allocator, FTS5 Full-Text Search, and R-Tree, Session &amp; Zipfile Extensions.</p><p>Across 51 positive Pure-<code>Init</code> Lean modules under <code>lean/</code> (50 project-owned + 1 verbatim vendored <code>ConstellationCoreSingle.lean</code>, 161/161 Lake jobs), the campaign establishes <strong>80</strong> audited project-owned public theorems (<strong>69</strong> zero-axiom <code>[]</code>, <strong>11</strong> <code>[propext]</code>, 0 <code>Classical.choice</code>, 0 <code>Quot.sound</code>) plus <strong>163</strong> vendored canon theorems (<strong>243</strong> public theorems total), <strong>30</strong> anonymous headline restatements with <strong>39</strong> <code>#guard_msgs</code> axiom pins in <code>lean/Challenge.lean</code> replayed across <strong>5/5</strong> independent Lean 4 kernels (<code>con-leche</code>, <code>con-ron</code>, <code>lean-kernel-challenge</code>, <code>leanchecker-paranoid</code>, <code>nanoda_bin</code>), <strong>12/12</strong> lowercase failing negative controls under <code>lean/neg/</code>, <strong>152/152</strong> live WSL2 <code>clang 18.1.3</code> modular C11 ASan+UBSan differential parity vectors (<code>agreement_rate = 1.0</code>, <code>pearson_r = 1.0</code>, 0 sanitizer errors, 12/12 <code>pure_public_api</code>, <code>CLEAR_PUBLIC_PATCHED_UPSTREAM</code>, <code>auto_embargo_latched = false</code>), and <strong>12/12</strong> isolated <code>TemporaryDirectory()</code> CVE-reintroduction kills (<code>live_repo_unchanged = true</code>). Anti-Goodhart Dual-TCB accounting places Tier-1 security specifications at <strong>1.1865%</strong> (67 / 5,647 project-owned code LOC; 4-strata disjoint sum 67 + 444 + 1,256 + 3,880 = 5,647 LOC, excluding 2,920 LOC vendored canon; 5-strata repo total 8,567 LOC, full-repo ratio 0.7821%).</p><p><strong>Attribution &amp; Non-Affiliation:</strong> Independent personal research by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon (XHigh) (Antigravity); all Lean proofs, disproofs, negative controls, C11 ASan+UBSan differential parity checks, isolated CVE-reintroduction runs, and 5-kernel replays were independently machine-verified. Not affiliated with, endorsed by, or sponsored by Hwaci / the SQLite Development Team, Google LLC, Google DeepMind, Alphabet Inc., Springer Nature / Nature Portfolio, or Kaggle. Code is licensed MIT, data/receipts CC0-1.0, and documentation CC-BY-4.0.</p>",
+  "keywords": [
+    "SQLite",
+    "FTS5",
+    "R-Tree",
+    "C11",
+    "Lean 4",
+    "formal verification",
+    "bug injection",
+    "AddressSanitizer",
+    "UndefinedBehaviorSanitizer",
+    "ConstellationCore",
+    "MemLayout",
+    "Palomar"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25448872",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25482274",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/sqlite/sqlite",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

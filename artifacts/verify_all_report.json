@@ -1,0 +1,111 @@
+{
+  "schema_version": "sqlite-codecert-verify-all-v1",
+  "project": "SQLiteCodeCert",
+  "version": "1.0.0",
+  "target": "sqlite/sqlite post-version-3.55.0",
+  "ok": true,
+  "verdict": "PASS_ALL_VERIFIED",
+  "pins": {
+    "upstream_tag": "post-version-3.55.0",
+    "upstream_commit": "b44d57ea37f05198c04fd7edf3cabaebe6cb91b4",
+    "upstream_pinned_files_count": 15,
+    "upstream_pin_ok": true,
+    "constellation_core_version": "1.3.0",
+    "constellation_core_sha256": "1d66f22e3910f7acf3b6439de885912e713f50c7203f043779c43a5a950cfc9f",
+    "constellation_core_pin_ok": true
+  },
+  "lean": {
+    "lake_build_ok": true,
+    "verify_axioms_ok": true,
+    "audited_public_theorems": 80,
+    "zero_axiom_theorems": 69,
+    "propext_only_theorems": 11,
+    "forbidden_axiom_count": 0,
+    "per_module_axioms": {
+      "SQLiteCodeCert.Proofs.Slot1Core": {
+        "zero_axiom": 3,
+        "propext": 7,
+        "total": 10
+      },
+      "SQLiteCodeCert.Proofs.Slot2Fts5": {
+        "zero_axiom": 8,
+        "propext": 1,
+        "total": 9
+      },
+      "SQLiteCodeCert.Proofs.Slot3ExtLayout": {
+        "zero_axiom": 7,
+        "propext": 1,
+        "total": 8
+      },
+      "SQLiteCodeCert.Proofs.Compositional": {
+        "zero_axiom": 2,
+        "propext": 2,
+        "total": 4
+      },
+      "SQLiteCodeCert.BugInjection.Historical": {
+        "zero_axiom": 48,
+        "propext": 0,
+        "total": 48
+      },
+      "SQLiteCodeCert.BugInjection.All": {
+        "zero_axiom": 1,
+        "propext": 0,
+        "total": 1
+      }
+    },
+    "challenge_ok": true,
+    "challenge_examples": 30,
+    "challenge_pins": 39,
+    "challenge_pins_zero_axiom": 29,
+    "challenge_pins_propext": 10,
+    "comparator_ok": true,
+    "palomar_kernels_passed": 5,
+    "golden_vectors_replay_ok": true,
+    "golden_vectors_sha256": "b6d3f3794ab0dcb48a55ad3d8df9d8e477d23995fed4eeca6e32842c1d782874",
+    "golden_vectors_total": 152,
+    "neg_controls_ok": true,
+    "neg_controls_total": 12,
+    "neg_controls_rejected": 12
+  },
+  "c11_and_exports": {
+    "c11_parity_ok": true,
+    "c11_total_vectors": 152,
+    "c11_matched_vectors": 152,
+    "c11_pearson_r": 1.0,
+    "c11_asan_ubsan_errors": 0,
+    "zero_day_embargo_triggered": false,
+    "cve_reintro_ok": true,
+    "cve_reintro_passed_cases": 12,
+    "cve_reintro_live_repo_unchanged": true,
+    "live_audit_ok": true,
+    "exports_ok": true,
+    "hf_export_rows": 12,
+    "harbor_seeds": 4,
+    "hf_harbor_overlap": 0
+  },
+  "dual_tcb": {
+    "ok": true,
+    "anti_goodhart_vendor_excluded": true,
+    "tier1_loc": 67,
+    "tier2_loc": 444,
+    "proofs_loc": 1256,
+    "safe_host_loc": 3880,
+    "project_owned_total_loc": 5647,
+    "tier1_pct_project_owned": 1.1865,
+    "vendored_canon_loc": 2920,
+    "five_strata_total_loc": 8567,
+    "tier1_pct_five_strata": 0.7821,
+    "self_test_ok": true,
+    "self_test_passed": 8,
+    "self_test_total": 8
+  },
+  "text_hygiene": {
+    "ok": true,
+    "bom_count": 0,
+    "crlf_count": 0,
+    "host_path_leak_count": 0,
+    "forbidden_label_count": 0
+  },
+  "sha256sums_verified_when_present": true,
+  "failures": []
+}

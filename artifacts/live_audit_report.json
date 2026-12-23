@@ -1,0 +1,117 @@
+{
+  "schema_version": "sqlite-live-audit-v1",
+  "project": "SQLiteCodeCert",
+  "upstream_repo": "https://github.com/sqlite/sqlite",
+  "upstream_tag": "post-version-3.55.0",
+  "upstream_commit": "b44d57ea37f05198c04fd7edf3cabaebe6cb91b4",
+  "head_verified": true,
+  "pinned_files_verified": 15,
+  "pinned_files_total": 15,
+  "fixes_verified_present": 12,
+  "fixes_total": 12,
+  "parity_receipt_clean": true,
+  "unpatched_defects_found": 0,
+  "auto_embargo_latched": false,
+  "status": "CLEAR_PUBLIC_PATCHED_UPSTREAM",
+  "disclosure_policy": "https://sqlite.org/cves.html",
+  "disclosure_contact": "https://sqlite.org/forum/forummain",
+  "defects": [],
+  "cases": [
+    {
+      "case_id": "H01",
+      "advisory_id": "CVE-2025-29088",
+      "target_file": "src/main.c",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    },
+    {
+      "case_id": "H02",
+      "advisory_id": "CVE-2025-3277",
+      "target_file": "src/func.c",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    },
+    {
+      "case_id": "H03",
+      "advisory_id": "CVE-2025-6965",
+      "target_file": "src/expr.c",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    },
+    {
+      "case_id": "H04",
+      "advisory_id": "CVE-2022-35737",
+      "target_file": "src/printf.c",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    },
+    {
+      "case_id": "H05",
+      "advisory_id": "CVE-2026-152923",
+      "target_file": "ext/fts5/fts5_main.c",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    },
+    {
+      "case_id": "H06",
+      "advisory_id": "CVE-2026-154739",
+      "target_file": "ext/fts5/fts5_config.c",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    },
+    {
+      "case_id": "H07",
+      "advisory_id": "CVE-2026-154740",
+      "target_file": "ext/fts5/fts5_buffer.c",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    },
+    {
+      "case_id": "H08",
+      "advisory_id": "CVE-2026-119374",
+      "target_file": "ext/fts5/fts5_index.c",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    },
+    {
+      "case_id": "H09",
+      "advisory_id": "CVE-2026-119378",
+      "target_file": "ext/rtree/rtree.c",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    },
+    {
+      "case_id": "H10",
+      "advisory_id": "CVE-2026-156328",
+      "target_file": "ext/rtree/rtree.c",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    },
+    {
+      "case_id": "H11",
+      "advisory_id": "CVE-2026-119379",
+      "target_file": "ext/session/sqlite3session.c",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    },
+    {
+      "case_id": "H12",
+      "advisory_id": "CVE-2025-70873",
+      "target_file": "ext/misc/zipfile.c",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    }
+  ]
+}

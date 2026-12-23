@@ -1,0 +1,255 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "SQLiteCodeCert: Pure-Init Lean 4.37.0 & C11 ASan/UBSan Real-Code Formal Verification Suite for sqlite/sqlite (post-version-3.55.0)"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) real-code formal
+    verification and non-vacuity BugInjection disproof suite targeting `sqlite/sqlite` pinned
+    read-only at commit `b44d57ea37f05198c04fd7edf3cabaebe6cb91b4` (`post-version-3.55.0`,
+    2026-12-22, Public Domain). First downstream formal-verification consumer of verbatim vendored
+    `ConstellationCore v1.3.0` Pillar 8 (`MemLayout`) and `CertComb.checkAllZip` (alongside
+    `ByteSec` and `Protocol`) to formalize twelve already-patched core C11 advisories (`H01`-`H12`)
+    across Core SQL & Lookaside Allocator (`src/main.c`, `src/func.c`, `src/expr.c`,
+    `src/sqliteInt.h`, `src/printf.c`), FTS5 Full-Text Search (`ext/fts5/fts5Int.h`,
+    `ext/fts5/fts5_{buffer,config,expr,index,main}.c`), and R-Tree, Session & Zipfile Extensions
+    (`ext/rtree/rtree.c`, `ext/session/sqlite3session.c`, `ext/misc/zipfile.c`). Across 51 positive
+    Pure-Init Lean modules under `lean/` (`lake_dir = "lean"`, 50 project-owned + 1 verbatim
+    vendored `ConstellationCoreSingle.lean`, 161/161 Lake jobs), proves 80 audited project-owned
+    public theorems (69 zero-axiom `[]`, 11 `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`) plus
+    163 vendored canon theorems (243 public theorems total), restates 30 anonymous headline
+    examples with 39 `#guard_msgs` axiom pins (`29 []`, `10 [propext]`) in `lean/Challenge.lean`,
+    refutes 12/12 lowercase failing negative controls (`lean/neg/neg_01..12_*.lean`), verifies
+    152/152 Lean-emitted golden vectors bit-for-bit against live modular `sqlite/sqlite@b44d57ea`
+    compiled under WSL2 clang 18.1.3 ASan+UBSan (`agreement_rate = 1.0`, `pearson_r = 1.0`, 0
+    sanitizer errors, 12/12 `pure_public_api`, `zero_day_embargo_triggered = false`), catches
+    12/12 historical CVE reversions in isolated `TemporaryDirectory()` runs (`live_repo_unchanged = true`),
+    and enforces an Anti-Goodhart Dual-TCB Tier-1 boundary of 1.1865% (67 / 5,647 project-owned LOC
+    excluding 2,920 LOC vendored canon; 8,567 full-repo LOC, full-repo ratio 0.7821%). Independently
+    replayed across 5/5 Lean 4 kernels (`con-leche`, `con-ron`, `lean-kernel-challenge`,
+    `leanchecker-paranoid`, `nanoda_bin`).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0 AND CC-BY-4.0"
+
+classification:
+  arxiv:
+    - "cs.CR"
+    - "cs.DB"
+    - "cs.LO"
+    - "cs.PL"
+    - "cs.SE"
+  msc2020:
+    - "68V15"
+    - "68Q60"
+    - "68N15"
+    - "68P15"
+
+sources:
+  - title: "sqlite/sqlite: SQLite embedded SQL database engine (post-version-3.55.0, commit b44d57ea37f05198c04fd7edf3cabaebe6cb91b4)"
+    authors:
+      - "SQLite Development Team"
+    id: "https://github.com/sqlite/sqlite/tree/b44d57ea37f05198c04fd7edf3cabaebe6cb91b4"
+    type: "software"
+    location: "src/main.c, src/func.c, src/expr.c, src/sqliteInt.h, src/printf.c, ext/fts5/fts5Int.h, ext/fts5/fts5_buffer.c, ext/fts5/fts5_config.c, ext/fts5/fts5_expr.c, ext/fts5/fts5_index.c, ext/fts5/fts5_main.c, ext/rtree/rtree.c, ext/session/sqlite3session.c, ext/misc/zipfile.c, ext/misc/sha1.c"
+    relationship: "formalizes"
+    license: "blessing"
+    author_endorsement: "none"
+    note: "Read-only pinned upstream commit b44d57ea37f05198c04fd7edf3cabaebe6cb91b4 (15 LF-canonical SHA-256-locked files in artifacts/upstream_pin.json). All 12 invariants H01-H12 achieve 152/152 live clang 18.1.3 ASan+UBSan parity (12/12 pure_public_api) with CLEAR_PUBLIC_PATCHED_UPSTREAM and auto_embargo_latched = false."
+  - title: "ConstellationCore v1.3.0: Shared Pure-Init Lean 4 Verification Canon (Pillar 8 MemLayout, CertComb.checkAllZip, ByteSec, Protocol)"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25448872"
+    type: "software"
+    location: "dist/ConstellationCoreSingle.lean (vendored verbatim at lean/Vendor/ConstellationCoreSingle.lean)"
+    relationship: "builds-on"
+    license: "MIT"
+    author_endorsement: "none"
+    note: "Verbatim unmodified shared canon (162,549 B, 3,513 raw lines / 2,920 stripped code LOC, 163 public canon theorems, commit f66bb6f663a1ce311f873d00af393482f5740a67, SHA-256 1d66f22e3910f7acf3b6439de885912e713f50c7203f043779c43a5a950cfc9f), excluded from the project-owned Tier-1 TCB denominator."
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.25448872"
+    relationship: "builds-on"
+    note: >-
+      First downstream consumer of ConstellationCore v1.3.0 Pillar 8 (MemLayout) and
+      CertComb.checkAllZip, alongside ByteSec and Protocol across all three disjoint SQLite slots.
+  - id: "https://doi.org/10.5281/zenodo.25482274"
+    relationship: "other"
+    note: >-
+      Companion C11 ASan+UBSan real-code formal verification campaign (ValkeyCodeCert) in the
+      @inSeas0n Research Constellation.
+  - id: "https://github.com/google-deepmind/code-verification"
+    relationship: "other"
+    note: >-
+      Methodological reference for the BugInjection non-vacuity and comparator verification
+      pattern. Independent personal research; not affiliated with Google LLC or Google DeepMind.
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with the Palomar minimal-import Challenge.lean, formalization.yaml (v0.4),
+      and comparator.json convention (arXiv:2611.21749).
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon (XHigh)"
+      framework: "Antigravity"
+      tool_setup: >-
+        Pure-Init Lean 4.37.0 Lake build (`lake_dir = "lean"`), `#guard_msgs` exact axiom pinning,
+        12/12 lowercase failing negative controls (`lean/neg/neg_*.lean`), executable Lean-to-C11
+        golden-vector parity (152 vectors under WSL2 clang 18.1.3 modular ASan+UBSan, 12/12
+        `pure_public_api`), 12/12 `BugInjection/` machine-checked disproofs, isolated TempDir C11
+        CVE-reintroduction runner (`harness/`, `patches/`, `scripts/run_cve_reintro.py`,
+        `scripts/trust_audit.py`), and `agy-verify` 5-kernel paranoid replay
+      cost:
+        hardware: "CPU-only Lean 4.37.0 + WSL2 clang 18.1.3 C11 ASan/UBSan verification (0 B GPU)"
+  notes: >-
+    Research direction, specification architecture, and verification gates were directed and
+    reviewed by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon
+    (XHigh) (Antigravity); all Lean 4.37.0 proofs, BugInjection disproofs, negative controls, C11
+    ASan+UBSan parity checks, isolated CVE-reintroduction runs, and 5-kernel replays (`con-leche`,
+    `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`) were independently
+    machine-checked. Independent personal research by Jordan D. Endres; not affiliated with,
+    endorsed by, or sponsored by Hwaci / the SQLite Development Team, Google LLC, Google DeepMind,
+    Alphabet Inc., Springer Nature / Nature Portfolio, or Kaggle.
+
+status:
+  scope: >-
+    Covers 51 positive Pure-Init Lean 4.37.0 modules under `lean/` (`lake_dir = "lean"`: 50
+    project-owned modules + 1 verbatim vendored `ConstellationCoreSingle.lean`; 161/161 Lake jobs,
+    0 `sorry`, 0 Mathlib), 12 lowercase failing negative controls (`lean/neg/neg_01..12_*.lean`),
+    12 surgical historical CVE-reintroduction unified C11 diffs (`patches/H01..H12.diff`), and
+    three clang 18.1.3 ASan+UBSan C11 slot harnesses (`harness/c11_slot{1_core,2_fts5,3_ext_layout}.c`).
+    `lean/VerifyAxioms.lean` audits all 80 project-owned public theorems (69 zero-axiom `[]`, 11
+    `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`; plus 163 vendored canon = 243 public
+    theorems total). `lean/Challenge.lean` restates 30 anonymous headline examples and axiom-pins
+    39 headline theorems (29 zero-axiom `[]`, 10 `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`,
+    0 `sorryAx`, 0 `native_decide`).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "python scripts/verify_all.py --strict"
+  main_results:
+    - declaration: "SQLiteCodeCert.Proofs.Slot1Core.slot1_all_safe"
+      file: "lean/SQLiteCodeCert/Proofs/Slot1Core.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.Proofs.Slot2Fts5.slot2_all_safe"
+      file: "lean/SQLiteCodeCert/Proofs/Slot2Fts5.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.Proofs.Slot3ExtLayout.slot3_all_safe"
+      file: "lean/SQLiteCodeCert/Proofs/Slot3ExtLayout.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.Proofs.Compositional.allTwelveSQLiteInvariants_sound"
+      file: "lean/SQLiteCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.BugInjection.allTwelveHistoricalBugsDisproved"
+      file: "lean/SQLiteCodeCert/BugInjection/All.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.Proofs.Slot1Core.lookasideClampSz_alignPad_eq"
+      file: "lean/SQLiteCodeCert/Proofs/Slot1Core.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.Proofs.Slot1Core.lookasideClampSz_alignPadFits"
+      file: "lean/SQLiteCodeCert/Proofs/Slot1Core.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.Proofs.Slot1Core.lookaside_adjacent_slots_disjoint"
+      file: "lean/SQLiteCodeCert/Proofs/Slot1Core.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.Proofs.Slot1Core.lookasideTotalBytes_le_max"
+      file: "lean/SQLiteCodeCert/Proofs/Slot1Core.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.Proofs.Slot2Fts5.fts5NearPoslistBuf_sound"
+      file: "lean/SQLiteCodeCert/Proofs/Slot2Fts5.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.Proofs.Slot3ExtLayout.rtreeWalk_bounded"
+      file: "lean/SQLiteCodeCert/Proofs/Slot3ExtLayout.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.Proofs.Slot3ExtLayout.sessionPkFlagsMatch_sound"
+      file: "lean/SQLiteCodeCert/Proofs/Slot3ExtLayout.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.Proofs.Slot3ExtLayout.sessionMask_azCol_disjoint"
+      file: "lean/SQLiteCodeCert/Proofs/Slot3ExtLayout.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.Proofs.Compositional.twelveCveBoundaryZip_exact"
+      file: "lean/SQLiteCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.Proofs.Compositional.threeSlotAlignedRegions_disjoint"
+      file: "lean/SQLiteCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.Proofs.Slot1Core.lookasideConfig_safe"
+      file: "lean/SQLiteCodeCert/Proofs/Slot1Core.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.Proofs.Slot1Core.concatWsLen_safe"
+      file: "lean/SQLiteCodeCert/Proofs/Slot1Core.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.Proofs.Slot1Core.aggTermLimit_safe"
+      file: "lean/SQLiteCodeCert/Proofs/Slot1Core.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.Proofs.Slot1Core.printfEscapeLen_safe"
+      file: "lean/SQLiteCodeCert/Proofs/Slot1Core.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.Proofs.Slot2Fts5.fts5AuxCursor_safe"
+      file: "lean/SQLiteCodeCert/Proofs/Slot2Fts5.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.Proofs.Slot2Fts5.fts5LeafPgszPad_safe"
+      file: "lean/SQLiteCodeCert/Proofs/Slot2Fts5.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.Proofs.Slot2Fts5.fts5PoslistNext_safe"
+      file: "lean/SQLiteCodeCert/Proofs/Slot2Fts5.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.Proofs.Slot2Fts5.fts5SecureDeleteFooter_safe"
+      file: "lean/SQLiteCodeCert/Proofs/Slot2Fts5.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.Proofs.Slot3ExtLayout.rtreeNodeWrite_safe"
+      file: "lean/SQLiteCodeCert/Proofs/Slot3ExtLayout.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.Proofs.Slot3ExtLayout.rtreeParentDepth_safe"
+      file: "lean/SQLiteCodeCert/Proofs/Slot3ExtLayout.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.Proofs.Slot3ExtLayout.sessionTableHeaderMask_safe"
+      file: "lean/SQLiteCodeCert/Proofs/Slot3ExtLayout.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.Proofs.Slot3ExtLayout.zipfileInflateLen_safe"
+      file: "lean/SQLiteCodeCert/Proofs/Slot3ExtLayout.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.BugInjection.Historical.H01.buggy_not_safe"
+      file: "lean/SQLiteCodeCert/BugInjection/Historical/H01/Disproof.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.BugInjection.Historical.H02.buggy_not_safe"
+      file: "lean/SQLiteCodeCert/BugInjection/Historical/H02/Disproof.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.BugInjection.Historical.H03.buggy_not_safe"
+      file: "lean/SQLiteCodeCert/BugInjection/Historical/H03/Disproof.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.BugInjection.Historical.H04.buggy_not_safe"
+      file: "lean/SQLiteCodeCert/BugInjection/Historical/H04/Disproof.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.BugInjection.Historical.H05.buggy_not_safe"
+      file: "lean/SQLiteCodeCert/BugInjection/Historical/H05/Disproof.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.BugInjection.Historical.H06.buggy_not_safe"
+      file: "lean/SQLiteCodeCert/BugInjection/Historical/H06/Disproof.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.BugInjection.Historical.H07.buggy_not_safe"
+      file: "lean/SQLiteCodeCert/BugInjection/Historical/H07/Disproof.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.BugInjection.Historical.H08.buggy_not_safe"
+      file: "lean/SQLiteCodeCert/BugInjection/Historical/H08/Disproof.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.BugInjection.Historical.H09.buggy_not_safe"
+      file: "lean/SQLiteCodeCert/BugInjection/Historical/H09/Disproof.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.BugInjection.Historical.H10.buggy_not_safe"
+      file: "lean/SQLiteCodeCert/BugInjection/Historical/H10/Disproof.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.BugInjection.Historical.H11.buggy_not_safe"
+      file: "lean/SQLiteCodeCert/BugInjection/Historical/H11/Disproof.lean"
+      sorry_count: 0
+    - declaration: "SQLiteCodeCert.BugInjection.Historical.H12.buggy_not_safe"
+      file: "lean/SQLiteCodeCert/BugInjection/Historical/H12/Disproof.lean"
+      sorry_count: 0

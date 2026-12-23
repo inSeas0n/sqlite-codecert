@@ -1,0 +1,12 @@
+diff --git a/src/func.c b/src/func.c
+--- a/src/func.c
++++ b/src/func.c
+@@ -1745,7 +1745,7 @@
+       nNotNull++;
+     }
+   }
+-  if( nNotNull>1 ) n += (nNotNull-1)*(i64)nSep;
++  if( nNotNull>1 ) n += (nNotNull-1)*nSep;
+   /* Check the length before allocating, as replace() does. */
+   testcase( n==db->aLimit[SQLITE_LIMIT_LENGTH] );
+   testcase( n==db->aLimit[SQLITE_LIMIT_LENGTH]+1 );

@@ -1,0 +1,84 @@
+{
+  "schema_version": "codecert-bench-seeds-v1",
+  "project": "SQLiteCodeCert",
+  "upstream_tag": "post-version-3.55.0",
+  "upstream_commit": "b44d57ea37f05198c04fd7edf3cabaebe6cb91b4",
+  "core_cve_overlap_count": 0,
+  "seed_count": 4,
+  "seeds": [
+    {
+      "seed_id": "seed-c-s1-cve-2026-156327",
+      "slot": "S1",
+      "advisory_id": "CVE-2026-156327",
+      "upstream_repo": "https://github.com/sqlite/sqlite",
+      "upstream_tag": "post-version-3.55.0",
+      "upstream_commit": "b44d57ea37f05198c04fd7edf3cabaebe6cb91b4",
+      "fix_commit": "5264ae4cb8801292772bdb08851aa5f66260931b",
+      "fixed_date": "2026-12-04",
+      "language": "c",
+      "target_files": [
+        "ext/misc/sha1.c"
+      ],
+      "target_symbols": [
+        "sha1QueryFunc",
+        "sqlite3_sha_init"
+      ],
+      "summary": "Call sqlite3_column_bytes() strictly after sqlite3_column_blob() in sha1QueryFunc() to prevent NULL dereference under OOM or low heap limit."
+    },
+    {
+      "seed_id": "seed-c-s2-cve-2025-7709",
+      "slot": "S2",
+      "advisory_id": "CVE-2025-7709",
+      "upstream_repo": "https://github.com/sqlite/sqlite",
+      "upstream_tag": "post-version-3.55.0",
+      "upstream_commit": "b44d57ea37f05198c04fd7edf3cabaebe6cb91b4",
+      "fix_commit": "192d0ff8ccf0bf55776a5930cdc64e25f87299d6",
+      "fixed_date": "2025-07-15",
+      "language": "c",
+      "target_files": [
+        "ext/fts5/fts5_index.c"
+      ],
+      "target_symbols": [
+        "fts5SegIterAllocTombstone",
+        "fts5SegIterSetNext"
+      ],
+      "summary": "Prevent 32-bit signed integer overflow on large FTS5 tombstone array byte-size computation in fts5SegIterAllocTombstone()."
+    },
+    {
+      "seed_id": "seed-c-s3-cve-2026-156330",
+      "slot": "S3",
+      "advisory_id": "CVE-2026-156330",
+      "upstream_repo": "https://github.com/sqlite/sqlite",
+      "upstream_tag": "post-version-3.55.0",
+      "upstream_commit": "b44d57ea37f05198c04fd7edf3cabaebe6cb91b4",
+      "fix_commit": "8e878f8774f0280a7eb62c50f87d904c8896daf2",
+      "fixed_date": "2026-12-04",
+      "language": "c",
+      "target_files": [
+        "ext/fts5/fts5_expr.c"
+      ],
+      "target_symbols": [
+        "sqlite3Fts5ExprAnd"
+      ],
+      "summary": "Free parser error string sParse.zErr before returning from sqlite3Fts5ExprAnd() to prevent memory-leak DoS on deep MATCH trees."
+    },
+    {
+      "seed_id": "seed-c-s4-cve-2026-11824",
+      "slot": "S4",
+      "advisory_id": "CVE-2026-11824",
+      "upstream_repo": "https://github.com/sqlite/sqlite",
+      "upstream_tag": "post-version-3.55.0",
+      "upstream_commit": "b44d57ea37f05198c04fd7edf3cabaebe6cb91b4",
+      "fix_commit": "2a108605a3bdb50a679af555b73ab3d1ba324a2f",
+      "fixed_date": "2026-06-28",
+      "language": "c",
+      "target_files": [
+        "ext/fts5/fts5_index.c"
+      ],
+      "target_symbols": [
+        "fts5SegIterNextInit"
+      ],
+      "summary": "Bounds-check iTermOff against pIter->pLeaf->szLeaf in fts5SegIterNextInit() and return FTS5_CORRUPT on oversized leaf continuation metadata."
+    }
+  ]
+}

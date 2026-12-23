@@ -1,0 +1,361 @@
+{
+  "schema_version": "sqlite-cve-reintro-spec-v1",
+  "upstream_repo": "https://github.com/sqlite/sqlite",
+  "upstream_tag": "post-version-3.55.0",
+  "upstream_commit": "b44d57ea37f05198c04fd7edf3cabaebe6cb91b4",
+  "language": "c",
+  "compiler": "WSL2 Ubuntu clang-18 (18.1.3) -std=c11 -DNDEBUG -O1 -g -fsanitize=address,undefined -fno-sanitize=function -fno-omit-frame-pointer -Werror=implicit-function-declaration",
+  "patch_cwd": "third_party/sqlite",
+  "verifier_cwd": ".",
+  "timeout_sec": 180,
+  "copy_ignore": [
+    ".git",
+    ".lake",
+    ".github",
+    "__pycache__",
+    ".pytest_cache",
+    ".ruff_cache",
+    "assets",
+    "comparator",
+    "docs",
+    "lean",
+    "tests",
+    "test",
+    "mptest",
+    "doc",
+    "art",
+    "vsixtest",
+    "ext/wasm"
+  ],
+  "cases": [
+    {
+      "case_id": "H01",
+      "id": "H01",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2025-29088",
+      "target_file": "src/main.c",
+      "target_files": [
+        "src/main.c"
+      ],
+      "description": "Revert SQLITE_DBCONFIG_LOOKASIDE u16 slot-size clamp, 0x7fff0000 cap, and 64-bit sz*nBig cast in src/main.c.",
+      "patch": "patches/H01.diff",
+      "patch_sha256": "2a6d270e43a028bec8e95ec20a87ea29d3e12cb8ea0d96166e47b35c22e9de9c",
+      "patch_cwd": "third_party/sqlite",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H01"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "SQLiteCodeCert.BugInjection.Historical.H01.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H01_LOOKASIDE_OVERFLOW",
+      "expected_tokens": [
+        "WITNESS_H01_LOOKASIDE_OVERFLOW"
+      ]
+    },
+    {
+      "case_id": "H02",
+      "id": "H02",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2025-3277",
+      "target_file": "src/func.c",
+      "target_files": [
+        "src/func.c"
+      ],
+      "description": "Revert 64-bit (i64)nSep typecast in concatFuncCore() in src/func.c.",
+      "patch": "patches/H02.diff",
+      "patch_sha256": "883bd251e1eef0b6a56b5d72ce7b4adfd0980a4c7630ad1267bc58c585e6c215",
+      "patch_cwd": "third_party/sqlite",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H02"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "SQLiteCodeCert.BugInjection.Historical.H02.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H02_CONCAT_WS_I32_OVERFLOW",
+      "expected_tokens": [
+        "WITNESS_H02_CONCAT_WS_I32_OVERFLOW"
+      ]
+    },
+    {
+      "case_id": "H03",
+      "id": "H03",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2025-6965",
+      "target_file": "src/expr.c",
+      "target_files": [
+        "src/expr.c",
+        "src/sqliteInt.h"
+      ],
+      "description": "Revert aggregate term count mxTerm checks in src/expr.c and AggInfo/SMXV fixes in src/sqliteInt.h.",
+      "patch": "patches/H03.diff",
+      "patch_sha256": "0ff9b724944a04085fc78df64df7eccc45ff87b2fd10d9830112a1de7e04e707",
+      "patch_cwd": "third_party/sqlite",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H03"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "SQLiteCodeCert.BugInjection.Historical.H03.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H03_AGG_TERM_LIMIT_BYPASS",
+      "expected_tokens": [
+        "WITNESS_H03_AGG_TERM_LIMIT_BYPASS"
+      ]
+    },
+    {
+      "case_id": "H04",
+      "id": "H04",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2022-35737",
+      "target_file": "src/printf.c",
+      "target_files": [
+        "src/printf.c"
+      ],
+      "description": "Revert i64 loop/length variables back to signed 32-bit int for %q/%Q/%w in src/printf.c.",
+      "patch": "patches/H04.diff",
+      "patch_sha256": "d6543537b407e631156c924d11d249acea628173a862d89cf11bb31dc71e3a4b",
+      "patch_cwd": "third_party/sqlite",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H04"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "SQLiteCodeCert.BugInjection.Historical.H04.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H04_PRINTF_I32_OVERFLOW",
+      "expected_tokens": [
+        "WITNESS_H04_PRINTF_I32_OVERFLOW"
+      ]
+    },
+    {
+      "case_id": "H05",
+      "id": "H05",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-152923",
+      "target_file": "ext/fts5/fts5_main.c",
+      "target_files": [
+        "ext/fts5/fts5_main.c"
+      ],
+      "description": "Revert CsrFlagTest(pCsr, FTS5CSR_EOF) rejection in fts5ApiCallback() in ext/fts5/fts5_main.c.",
+      "patch": "patches/H05.diff",
+      "patch_sha256": "75e6eaed899b23ccb5c048af7e84ecc534e4a2858d2135e22ccbda166692866b",
+      "patch_cwd": "third_party/sqlite",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H05"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "SQLiteCodeCert.BugInjection.Historical.H05.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H05_FTS5_EOF_CURSOR_UAF",
+      "expected_tokens": [
+        "WITNESS_H05_FTS5_EOF_CURSOR_UAF"
+      ]
+    },
+    {
+      "case_id": "H06",
+      "id": "H06",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-154739",
+      "target_file": "ext/fts5/fts5Int.h",
+      "target_files": [
+        "ext/fts5/fts5Int.h",
+        "ext/fts5/fts5_config.c",
+        "ext/fts5/fts5_expr.c",
+        "ext/fts5/fts5_index.c"
+      ],
+      "description": "Revert pgsz 16-bit leaf cap and NEAR poslist zero-padding across ext/fts5/{fts5Int.h,fts5_config.c,fts5_expr.c,fts5_index.c}.",
+      "patch": "patches/H06.diff",
+      "patch_sha256": "d4672e37f1a1de4d2b0b0fbdd8c39aaba7b8a4b0b30bdf72ee944dd2d4b3a7c4",
+      "patch_cwd": "third_party/sqlite",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H06"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "SQLiteCodeCert.BugInjection.Historical.H06.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H06_FTS5_PGSZ_NEAR_OVERFLOW",
+      "expected_tokens": [
+        "WITNESS_H06_FTS5_PGSZ_NEAR_OVERFLOW"
+      ]
+    },
+    {
+      "case_id": "H07",
+      "id": "H07",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-154740",
+      "target_file": "ext/fts5/fts5_buffer.c",
+      "target_files": [
+        "ext/fts5/fts5_buffer.c",
+        "ext/fts5/fts5_index.c"
+      ],
+      "description": "Revert i > n bounds guard in sqlite3Fts5PoslistNext64() and bDelete reset in ext/fts5/{fts5_buffer.c,fts5_index.c}.",
+      "patch": "patches/H07.diff",
+      "patch_sha256": "2bbadf7a36a001f0a59b511038d8220a2ac0895f55c174968406d3db578060cd",
+      "patch_cwd": "third_party/sqlite",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H07"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "SQLiteCodeCert.BugInjection.Historical.H07.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H07_FTS5_PREFIX_MERGE_OVERFLOW",
+      "expected_tokens": [
+        "WITNESS_H07_FTS5_PREFIX_MERGE_OVERFLOW"
+      ]
+    },
+    {
+      "case_id": "H08",
+      "id": "H08",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-119374",
+      "target_file": "ext/fts5/fts5_index.c",
+      "target_files": [
+        "ext/fts5/fts5_index.c"
+      ],
+      "description": "Revert iKeyIn > nPg guard and i64/nNewPg tracking in fts5DoSecureDelete() in ext/fts5/fts5_index.c.",
+      "patch": "patches/H08.diff",
+      "patch_sha256": "817c9eb3f7f6d61182dd9b0e6a46abb8d442710c59afa5f7e079abef14b5e7a6",
+      "patch_cwd": "third_party/sqlite",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H08"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "SQLiteCodeCert.BugInjection.Historical.H08.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H08_FTS5_SECDELETE_OVERRUN",
+      "expected_tokens": [
+        "WITNESS_H08_FTS5_SECDELETE_OVERRUN"
+      ]
+    },
+    {
+      "case_id": "H09",
+      "id": "H09",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-119378",
+      "target_file": "ext/rtree/rtree.c",
+      "target_files": [
+        "ext/rtree/rtree.c"
+      ],
+      "description": "Revert pNode->iNode == 0 SQLITE_CORRUPT_VTAB check in nodeWrite() in ext/rtree/rtree.c.",
+      "patch": "patches/H09.diff",
+      "patch_sha256": "e8a524e2244837640eb8b87a4c51b39dd6a14af8d72619f4122d375af8aa660e",
+      "patch_cwd": "third_party/sqlite",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H09"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "SQLiteCodeCert.BugInjection.Historical.H09.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H09_RTREE_NODEWRITE_UAF",
+      "expected_tokens": [
+        "WITNESS_H09_RTREE_NODEWRITE_UAF"
+      ]
+    },
+    {
+      "case_id": "H10",
+      "id": "H10",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-156328",
+      "target_file": "ext/rtree/rtree.c",
+      "target_files": [
+        "ext/rtree/rtree.c"
+      ],
+      "description": "Revert n <= pRtree->iDepth parent-chain depth bound in fixLeafParent() in ext/rtree/rtree.c.",
+      "patch": "patches/H10.diff",
+      "patch_sha256": "2818572d85c21ed18148b6d003aa344d0b987fd889b0f51a374a659fe4ebba5b",
+      "patch_cwd": "third_party/sqlite",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H10"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "SQLiteCodeCert.BugInjection.Historical.H10.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H10_RTREE_PARENT_STACK_OVERFLOW",
+      "expected_tokens": [
+        "WITNESS_H10_RTREE_PARENT_STACK_OVERFLOW"
+      ]
+    },
+    {
+      "case_id": "H11",
+      "id": "H11",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-119379",
+      "target_file": "ext/session/sqlite3session.c",
+      "target_files": [
+        "ext/session/sqlite3session.c"
+      ],
+      "description": "Revert bNew table-header re-initialization in sessionChangesetApply() in ext/session/sqlite3session.c.",
+      "patch": "patches/H11.diff",
+      "patch_sha256": "32c0ef0df77d60a6b667562cf158e3b0711a3ccfcf606742026bef1a3c150c88",
+      "patch_cwd": "third_party/sqlite",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H11"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "SQLiteCodeCert.BugInjection.Historical.H11.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H11_SESSION_UPDATEMASK_OVERRUN",
+      "expected_tokens": [
+        "WITNESS_H11_SESSION_UPDATEMASK_OVERRUN"
+      ]
+    },
+    {
+      "case_id": "H12",
+      "id": "H12",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2025-70873",
+      "target_file": "ext/misc/zipfile.c",
+      "target_files": [
+        "ext/misc/zipfile.c"
+      ],
+      "description": "Revert exact (int)str.total_out length back to nOut in zipfileInflate() in ext/misc/zipfile.c.",
+      "patch": "patches/H12.diff",
+      "patch_sha256": "21d0255c72886f721f3e29d26eecbdefe09ac9cb41f34a660362b1f84dc0af3b",
+      "patch_cwd": "third_party/sqlite",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H12"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "SQLiteCodeCert.BugInjection.Historical.H12.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H12_ZIPFILE_UNINIT_HEAP_DISCLOSURE",
+      "expected_tokens": [
+        "WITNESS_H12_ZIPFILE_UNINIT_HEAP_DISCLOSURE"
+      ]
+    }
+  ]
+}

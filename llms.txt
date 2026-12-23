@@ -1,0 +1,17 @@
+# SQLiteCodeCert — Pure-Init Lean 4.37.0 & C11 ASan/UBSan Verification of sqlite/sqlite (post-version-3.55.0)
+> Real-code formal verification and 12/12 historical CVE BugInjection campaign targeting sqlite/sqlite@b44d57ea37f05198c04fd7edf3cabaebe6cb91b4 (2026-12-22, Public Domain), first downstream consumer of verbatim ConstellationCore v1.3.0 Pillar 8 MemLayout & CertComb.checkAllZip.
+> Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh) (Antigravity). Independent research; not affiliated with Hwaci/SQLite, Google/DeepMind/Alphabet, Springer Nature, or Kaggle.
+
+## Verified Metrics (0 B GPU)
+- Lean 4.37.0 (`lake_dir = "lean"`): 51 positive modules (50 project + 1 vendored `ConstellationCoreSingle.lean` v1.3.0, 161/161 Lake jobs, 0 Mathlib, 0 sorry, 0 native_decide)
+- Theorems: 80 project public theorems (69 `[]`, 11 `[propext]`, 0 Classical.choice, 0 Quot.sound) + 163 canon = 243 public total
+- Palomar `lean/Challenge.lean`: 30 `example`s, 39 `#guard_msgs` pins (29 `[]`, 10 `[propext]`); 5/5 kernels `KERNEL_PARANOID` (con-leche, con-ron, lean-kernel-challenge, leanchecker-paranoid, nanoda_bin)
+- Live clang 18.1.3 ASan+UBSan C11 parity (modular `libsqlite3.a` + `zipfile.o`): 152/152 vectors (77 accept / 75 reject, `r = 1.0`, 0 sanitizer errors, 12/12 `pure_public_api`, `CLEAR_PUBLIC_PATCHED_UPSTREAM`, `auto_embargo_latched = false`)
+- `BugInjection/` & TempDir CVE-reintro: 12/12 disproved (`0 sorry`) & 12/12 `PASS_BUG_CAUGHT` (`live_repo_unchanged = true`; 3 UBSan + 2 ASan + 7 witness kills)
+- Anti-Goodhart Dual TCB (63 files): Tier-1 67 LOC (`1.1865% <= 5.00%` of 5,647 project LOC) + Tier-2 444 + Proofs 1,256 + Host 3,880 = 5,647; + 2,920 vendor excluded = 8,567 full (`0.7821%`)
+- Controls & exports: 12/12 lowercase `lean/neg/neg_*.lean` fail (`rc = 1`); 8/8 `trust_audit` self-tests; 15 pinned upstream files; 12 HF rows + 4 disjoint Harbor seeds (`S1`-`S4`, 0 overlap)
+
+## Key Repo-Relative Files
+- `lean/Challenge.lean` & `lean/SQLiteCodeCert/Spec/SecuritySpec.lean`: Palomar pins (30 examples, 39 pins) & 67-LOC Tier-1 spec (`H01`-`H12`)
+- `docs/REPORT.md` & `docs/TRUSTED_BASE.md`: Technical report & Anti-Goodhart Dual-TCB / 12/12 public-API audit
+- `scripts/verify_all.py`, `comparator.json`, `formalization.yaml`, `SECURITY.md`: Deterministic `--strict` verifier, Palomar v0.4 metadata & SQLite disclosure policy
