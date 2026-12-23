@@ -3,6 +3,14 @@ message: "If you use SQLiteCodeCert or its BugInjection disproof and C11 ASan+UB
 title: "SQLiteCodeCert: Pure-Init Lean 4.37.0 & C11 ASan/UBSan Real-Code Formal Verification Suite for sqlite/sqlite (post-version-3.55.0)"
 version: "1.0.0"
 date-released: "2026-12-22"
+doi: "10.5281/zenodo.25552956"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25552956"
+    description: "Zenodo archival DOI for v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25552955"
+    description: "Zenodo concept DOI representing all versions (latest release)"
 license:
   - "MIT"
   - "CC0-1.0"
